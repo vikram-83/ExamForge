@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamForge — Online Examination &amp; Question Bank</title>
+  <link rel="stylesheet" href="quizz.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo-area">
+      <span class="logo-mark">EF</span>
+      <span class="logo-title">ExamForge</span>
+    </div>
+
+    <nav class="nav-group">
+      <button type="button" class="tab-btn active" id="tabExam" onclick="openTab('exam')">Exam Portal</button>
+      <button type="button" class="tab-btn" id="tabCrud" onclick="openTab('crud')">Question CRUD</button>
+      <div class="clock-pill" id="clockBox">00:00:00</div>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+
+    <!-- Exam Section -->
+    <section id="examSection" class="panel">
+      <div id="quizRunner">
+        <div class="panel-top">
+          <div>
+            <h1 class="panel-heading">Web Engineering Assessment</h1>
+            <p class="panel-sub" id="qProgressLabel">Question 1 of 4</p>
+          </div>
+          <div class="countdown-box" id="countdownBox">02:00</div>
+        </div>
+
+        <div class="bar-track">
+          <div class="bar-fill" id="progressFill"></div>
+        </div>
+
+        <div class="quiz-split">
+          <div class="question-area">
+            <form id="answerForm"></form>
+
+            <div class="action-row">
+              <div class="step-btns">
+                <button type="button" class="btn btn-ghost" id="btnPrev" onclick="goPrev()">Previous</button>
+                <button type="button" class="btn btn-solid" id="btnNext" onclick="goNext()">Next</button>
+              </div>
+              <button type="button" class="btn btn-dark" id="btnFinish" onclick="finishExam()">Submit Test</button>
+            </div>
+          </div>
+
+          <aside class="sheet-box">
+            <div class="sheet-title">Question Sheet</div>
+            <div class="sheet-grid" id="sheetGrid"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Result Section -->
+      <div id="resultSection" class="hidden">
+        <div class="score-banner">
+          <h2>Assessment Summary</h2>
+          <div class="score-big" id="finalScore">0 / 0</div>
+          <p class="score-status" id="finalStatus"></p>
+          <button type="button" class="btn btn-solid" onclick="resetExam()">Take Again</button>
+        </div>
+
+        <h3 class="review-heading">Answer Breakdown</h3>
+        <div id="breakdownList"></div>
+      </div>
+    </section>
+
+    <!-- CRUD Manager Section -->
+    <section id="crudSection" class="panel hidden">
+      <div class="panel-top">
+        <div>
+          <h1 class="panel-heading">Question Bank Manager</h1>
+          <p class="panel-sub">Add, edit, search, or remove questions saved in browser storage.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-compact" onclick="restoreSampleBank()">Reset Sample Data</button>
+      </div>
+
+      <div class="crud-split">
+        <div class="editor-card">
+          <h2 class="editor-heading" id="editorHeading">Create Question</h2>
+          <form id="questionEditorForm" onsubmit="saveQuestionItem(event)">
+            <input type="hidden" id="editingQuestionId" />
+
+            <div class="field">
+              <label for="inputQuestion">Question</label>
+              <input type="text" id="inputQuestion" placeholder="Enter question text" required />
+            </div>
+
+            <div class="field">
+              <label for="choice0">Option A</label>
+              <input type="text" id="choice0" placeholder="First option" required />
+            </div>
+
+            <div class="field">
+              <label for="choice1">Option B</label>
+              <input type="text" id="choice1" placeholder="Second option" required />
+            </div>
+
+            <div class="field">
+              <label for="choice2">Option C</label>
+              <input type="text" id="choice2" placeholder="Third option" required />
+            </div>
+
+            <div class="field">
+              <label for="choice3">Option D</label>
+              <input type="text" id="choice3" placeholder="Fourth option" required />
+            </div>
+
+            <div class="field">
+              <label for="selectCorrect">Correct Option</label>
+              <select id="selectCorrect">
+                <option value="0">Option A</option>
+                <option value="1">Option B</option>
+                <option value="2">Option C</option>
+                <option value="3">Option D</option>
+              </select>
+            </div>
+
+            <div class="editor-actions">
+              <button type="submit" class="btn btn-solid" id="btnSaveQuestion">Add Question</button>
+              <button type="button" class="btn btn-ghost hidden" id="btnCancelEdit" onclick="clearEditor()">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bank-column">
+          <input
+            type="text"
+            id="bankSearch"
+            class="search-input"
+            placeholder="Filter questions by keyword..."
+            oninput="drawQuestionBank()"
+          />
+          <div id="bankContainer"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+  </footer>
+
+  <script src="quizz.js"></script>
+</body>
+</html>
